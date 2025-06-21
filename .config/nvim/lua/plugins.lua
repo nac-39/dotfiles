@@ -19,6 +19,7 @@ require 'packer'.startup(function(use)
     -- lsp
     use 'neoclide/coc.nvim'
     use 'nvim-treesitter/nvim-treesitter'
+    use 'kaarmu/typst.vim'
     --
     use 'ibhagwan/fzf-lua'
     use 'junegunn/fzf'

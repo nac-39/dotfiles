@@ -27,7 +27,11 @@
         "command": "gopls",
         "rootPatterns": ["go.mod", ".vim/", ".git/", ".hg/"],
         "filetypes": ["go"]
-    }
+    },
+    "tinymist": {
+        "command": "tinymist",
+        "filetypes": ["typst"],
+        }
   },
   "diagnostic-languageserver.filetypes": {
     "python": ["ruff"],
