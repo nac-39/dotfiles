@@ -1,16 +1,29 @@
 local wezterm = require 'wezterm'
 
-local config = {}
+-- 無効なConfigを検出するとエラーを出す
+local config = wezterm.config_builder()
 
 if wezterm.config_buffer then
     config = wezterm.config_buffer()
 end
 
+
+-- 基本設定
+config.use_ime = true -- IMEを有効にする
+config.automatically_reload_config = true -- 設定ファイルを変更したら自動で再読み込みする
+
 -- カラースキームの設定
 config.color_scheme = 'OneHalfDark'
 config.font_size = 17
 config.freetype_load_target = "Light"
-wezterm.font("UDEV Gothic NF", { weight = "Bold", stretch = "Normal", style = "Normal" }) -- /Users/nanaco.s/Library/Fonts/UDEVGothicNF-Regular.ttf, CoreText
+-- wezterm.font("UDEV Gothic NF", { weight = "Bold", stretch = "Normal", style = "Normal" }) -- /Users/nanaco.s/Library/Fonts/UDEVGothicNF-Regular.ttf, CoreText
+config.font = wezterm.font_with_fallback {
+    { family = "JetBrains Mono" },
+    { family = "ヒラギノ角ゴシック", weight = "Medium", stretch = "Normal", style = "Normal" },
+    { family = "Noto Color Emoji" }, -- 絵文字を表示するためのフォント
+}
+
+-- "UDEV Gothic NF", { weight = "Bold", stretch = "Normal", style = "Normal" }) -- /Users/nanaco.s/Library/Fonts/UDEVGothicNF-Regular.ttf, CoreText
 config.window_background_opacity = 0.8
 -- ぼかす
 config.macos_window_background_blur = 20
