@@ -1,5 +1,11 @@
 # Amazon Q pre block. Keep at the top of this file.
 [[ -f "${HOME}/Library/Application Support/amazon-q/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/amazon-q/shell/zshrc.pre.zsh"
+
+
+# set keybind as emacs
+bindkey -d # delete
+bindkey -e # emacs
+
 ##########
 # 見た目関連
 ###########
@@ -75,6 +81,9 @@ eval "$(op completion zsh)"; compdef _op op
 ######
 # path
 ######
+# direnv
+export EDITOR=nvim
+eval "$(direnv hook zsh)"
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init --path)"
@@ -138,7 +147,7 @@ alias rm="rm -i"
 alias g="git"
 
 # docker-composeのエイリアス
-alias doc='docker-compose' 
+alias doc='docker compose' 
 
 # Intel版HomeBrewのエイリアス
 alias intelBrew='arch -x86_64 /usr/local/bin/brew'
@@ -227,3 +236,8 @@ if uname -a | grep -sq "Ubuntu"; then
     alias pbpaste='xsel --clipboard --output'
     alias cat="batcat -pP"
 fi
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/nanaco.s/.lmstudio/bin"
+# End of LM Studio CLI section
+
