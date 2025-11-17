@@ -84,17 +84,18 @@ eval "$(op completion zsh)"; compdef _op op
 # direnv
 export EDITOR=nvim
 eval "$(direnv hook zsh)"
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
+[[ -d $HOME/.pyenv ]] && \
+    export PYENV_ROOT="$HOME/.pyenv" && \
+    export PATH="$PYENV_ROOT/bin:$PATH" && \
+    eval "$(pyenv init --path)" && \
+    eval "$(pyenv init -)"  && \
+    # PYTHON_HOMEにインストールしたpythonのパスを指定する
+    export PYTHON_HOME="${HOME}/.pyenv/" && \
+    export PATH="$PYTHON_HOME:$PATH"
 
-# PYTHON_HOMEにインストールしたpythonのパスを指定する
-export PYTHON_HOME="${HOME}/.pyenv/"
-export PATH="$PYTHON_HOME:$PATH"
-
-# nodebrew 
-export PATH=$HOME/.nodebrew/current/bin:$PATH
+# nodebrew
+[[ -d $HOME/.nodebrew ]] && \
+    export PATH=$HOME/.nodebrew/current/bin:$PATH
 
 # vscodeのcodeコマンド用のやつ
 export PATH=/usr/local/bin/code:$PATH
@@ -107,27 +108,36 @@ export PATH=/usr/local/bin/code:$PATH
   export PATH=$GEM_HOME/bin:$PATH && \
   eval "$(rbenv init -)"
 
+# cargo経由で入れたコマンドのパスを通す
+[[ -d ~/.cargo  ]] && \
+  . "$HOME/.cargo/env"
+
 # flutter
-# export  PATH=$PATH:~/.local/bin/flutter/bin
-export PATH=$HOME/fvm/default/bin:$PATH
+[[ -d $HOME/fvm ]] && \
+    export PATH=$HOME/fvm/default/bin:$PATH && \
+    # dartのパッケージ
+    export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 
-export PATH=$HOME/.anyenv/bin:$PATH
-export PATH=$HOME/.nodenv/bin:$PATH
+[[ -d $HOME/.anyenv ]] && \
+    export PATH=$HOME/.anyenv/bin:$PATH
+[[ -d $HOME/.nodenv ]] && \
+    export PATH=$HOME/.nodenv/bin:$PATH
 
 # node管理
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
+[[ -d $HOME/.volta ]] && \
+    export VOLTA_HOME="$HOME/.volta" && \
+    export PATH="$VOLTA_HOME/bin:$PATH"
 
-export PATH=$HOME/.progate/bin:$PATH
+[[ -d $HOME/.progate ]] && \
+    export PATH=$HOME/.progate/bin:$PATH
 # batの環境変数
 export BAT_THEME=TwoDark
 
-# dartのパッケージ
-export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 # goのbinary
-export PATH="$PATH":"$HOME/go/bin"
+[[ -d $HOME/go ]] && \
+    export PATH="$PATH":"$HOME/go/bin"
 
 ############
 # エイリアス #
@@ -147,7 +157,7 @@ alias rm="rm -i"
 alias g="git"
 
 # docker-composeのエイリアス
-alias doc='docker compose' 
+alias doc='docker compose'
 
 # Intel版HomeBrewのエイリアス
 alias intelBrew='arch -x86_64 /usr/local/bin/brew'
@@ -160,6 +170,8 @@ alias venv="python -m venv"
 
 # 一瞬でvscodeを開くエイリアス
 alias cr="code -r ."
+# 一瞬でcursorを開くエイリアス
+alias cur="cursor -r ."
 
 # vimでメモ取るエイリアス
 alias vimemo="nvim /tmp/memo.txt && cat /tmp/memo.txt | pbcopy && \rm /tmp/memo.txt"
@@ -180,6 +192,9 @@ alias cat="bat -pP"
 # git
 alias g="git"
 
+# just
+alias j="just"
+
 alias nv="nvim"
 # zshの設定
 ##########
@@ -190,12 +205,6 @@ setopt auto_pushd
 ####################
 # 何かのソフトウェア用？
 ####################
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '${HOME}/google-cloud-sdk/path.zsh.inc' ]; then . '${HOME}/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '${HOME}/google-cloud-sdk/completion.zsh.inc' ]; then . '${HOME}/google-cloud-sdk/completion.zsh.inc'; fi
-
 #starship用
 # eval "$(starship init zsh)"
 
@@ -228,8 +237,6 @@ man() {
 [[ -f /Users/nanaco.s/.dart-cli-completion/zsh-config.zsh ]] && . /Users/nanaco.s/.dart-cli-completion/zsh-config.zsh || true
 ## [/Completion]
 
-
-. "$HOME/.cargo/env"
 # 環境ごとの設定
 if uname -a | grep -sq "Ubuntu"; then
     alias pbcopy='xsel --clipboard --input'
@@ -241,3 +248,10 @@ fi
 export PATH="$PATH:/Users/nanaco.s/.lmstudio/bin"
 # End of LM Studio CLI section
 
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/nanaco.s/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/nanaco.s/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/nanaco.s/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/nanaco.s/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+export PATH="$HOME/.local/bin:$PATH"
