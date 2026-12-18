@@ -22,6 +22,7 @@ for k, v in pairs({
     -- fzf
     ['<leader>fe'] = "<cmd>lua require('fzf-lua').git_files()<CR>",
     ['<leader>fg'] = "<cmd>lua require('fzf-lua').git_status()<CR>",
+    ['<leader>gb'] = "<cmd>lua require('fzf-lua').git_branches()<CR>",
     ['<leader>f'] = "<cmd>lua require('fzf-lua').live_grep()<CR>",
     ['<leader>fh'] = "<cmd>lua require('fzf-lua').oldfiles()<CR>",
     ['<leader>fb'] = "<cmd>lua require('fzf-lua').buffers()<CR>",

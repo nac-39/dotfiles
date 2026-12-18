@@ -48,8 +48,11 @@ local global_options = {
     rust_conceal = 1,
     rustc_path = "/Users/nanaco.s/.cargo/bin/rustc",
 
+    -- auto-pairs (workaround for maparg() rhs error on BufEnter)
+    AutoPairsMapCR = 0,
+
     -- fern.vim
-    fern_default_hidden = 1,
+    ["fern#default_hidden"] = 1,
     fern_renderer = 'nerdfont',
 }
 
