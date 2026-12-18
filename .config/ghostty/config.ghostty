@@ -1,0 +1,27 @@
+# WezTerm の OneHalfDark と黒のウィンドウ背景
+theme = One Half Dark
+palette = 8=#282c34
+background = #000000
+cursor-text = #dcdfe4
+background-opacity = 0.8
+background-blur = false
+
+# 標準の内蔵 JetBrains Mono を使い、日本語の文字範囲にはヒラギノ W5 を指定。
+font-codepoint-map = U+3000-U+30FF,U+31F0-U+31FF,U+3400-U+4DBF,U+4E00-U+9FFF,U+F900-U+FAFF,U+FF01-U+FFEF=Hiragino Sans W5
+font-size = 17
+
+# タブを使えるようにしながら、タイトルバーを目立たせない。
+macos-titlebar-style = tabs
+macos-window-buttons = hidden
+macos-titlebar-proxy-icon = hidden
+
+# WezTerm のペイン分割・切り替えと文字サイズの操作
+keybind = super+d=new_split:right
+keybind = super+shift+d=new_split:down
+keybind = super+[=goto_split:next
+keybind = super+]=goto_split:previous
+keybind = super+-=decrease_font_size:1
+keybind = super++=increase_font_size:1
+cursor-style = block
+shell-integration-features = no-cursor,ssh-env
+split-divider-color = #8190a6

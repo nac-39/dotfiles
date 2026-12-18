@@ -62,6 +62,12 @@ elif [ "$(uname)" = "Darwin" ]; then
     echo "Installing some software & library..."
     brew bundle -v --file=~/dotfiles/Brewfile
 
+    ghostty_config_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
+    ghostty_config="$ghostty_config_dir/config.ghostty"
+    if [ ! -e "$ghostty_config" ] && [ ! -L "$ghostty_config" ]; then
+        mkdir -p "$ghostty_config_dir" &&
+            ln -s "$THIS_DIR/.config/ghostty/config.ghostty" "$ghostty_config"
+    fi
 fi
 # zsh関連
 [ -e ~/.zsh ] || mkdir -p ~/.zsh
