@@ -1,7 +1,5 @@
-# Amazon Q pre block. Keep at the top of this file.
-[[ -f "${HOME}/Library/Application Support/amazon-q/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/amazon-q/shell/zshrc.pre.zsh"
-
-
+# Kiro CLI pre block. Keep at the top of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
 # set keybind as emacs
 bindkey -d # delete
 bindkey -e # emacs
@@ -19,8 +17,9 @@ source ~/.zsh/git-prompt.sh
 # git-completionの読み込み
 fpath=(~/.zsh $fpath)
 zstyle ':completion:*:*:git:*' script ~/.zsh/git-completion.bash
-autoload -Uz compinit && compinit
-
+autoload -Uz compinit
+# キャッシュを使う / セキュリティチェック省略（気になるなら -i ）
+compinit -C
 # z-zshの読み込み
 source ~/.zsh/zsh-z.plugin.zsh
 zstyle ':completion:*' menu select
@@ -84,15 +83,6 @@ eval "$(op completion zsh)"; compdef _op op
 # direnv
 export EDITOR=nvim
 eval "$(direnv hook zsh)"
-[[ -d $HOME/.pyenv ]] && \
-    export PYENV_ROOT="$HOME/.pyenv" && \
-    export PATH="$PYENV_ROOT/bin:$PATH" && \
-    eval "$(pyenv init --path)" && \
-    eval "$(pyenv init -)"  && \
-    # PYTHON_HOMEにインストールしたpythonのパスを指定する
-    export PYTHON_HOME="${HOME}/.pyenv/" && \
-    export PATH="$PYTHON_HOME:$PATH"
-
 # nodebrew
 [[ -d $HOME/.nodebrew ]] && \
     export PATH=$HOME/.nodebrew/current/bin:$PATH
@@ -138,6 +128,15 @@ export BAT_THEME=TwoDark
 # goのbinary
 [[ -d $HOME/go ]] && \
     export PATH="$PATH":"$HOME/go/bin"
+
+
+# pyenv を使いたくなった時だけ `pyenv_on` を打つ
+function pyenv_on() {
+  export PYENV_ROOT="$HOME/.pyenv"
+  export PATH="$PYENV_ROOT/bin:$PATH"
+  eval "$(pyenv init -)"
+  hash -r
+}
 
 ############
 # エイリアス #
@@ -211,8 +210,8 @@ setopt auto_pushd
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
 # anyenv
-eval "$(anyenv init -)"
-eval "$(nodenv init -)"
+# eval "$(anyenv init -)"
+# eval "$(nodenv init -)"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
@@ -227,12 +226,7 @@ man() {
             LESS_TERMCAP_ue=$(printf "\e[0m") \
             LESS_TERMCAP_us=$(printf "\e[1;32m") \
             man "$@"
-}
-
-# Amazon Q post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/amazon-q/shell/zshrc.post.zsh"
-
-## [Completion]
+} ## [Completion]
 ## Completion scripts setup. Remove the following line to uninstall
 [[ -f /Users/nanaco.s/.dart-cli-completion/zsh-config.zsh ]] && . /Users/nanaco.s/.dart-cli-completion/zsh-config.zsh || true
 ## [/Completion]
@@ -255,3 +249,14 @@ if [ -f '/Users/nanaco.s/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Us
 # The next line enables shell command completion for gcloud.
 if [ -f '/Users/nanaco.s/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/nanaco.s/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
 export PATH="$HOME/.local/bin:$PATH"
+
+# Added by Antigravity
+export PATH="/Users/nanaco.s/.antigravity/antigravity/bin:$PATH"
+
+# Kiro CLI post block. Keep at the bottom of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/nanaco.s/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
