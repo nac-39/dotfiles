@@ -1,5 +1,3 @@
-# Kiro CLI pre block. Keep at the top of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
 # set keybind as emacs
 bindkey -d # delete
 bindkey -e # emacs
@@ -250,11 +248,6 @@ if [ -f '/Users/nanaco.s/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Us
 if [ -f '/Users/nanaco.s/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/nanaco.s/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
 export PATH="$HOME/.local/bin:$PATH"
 
-# Added by Antigravity
-export PATH="/Users/nanaco.s/.antigravity/antigravity/bin:$PATH"
-
-# Kiro CLI post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/nanaco.s/.docker/completions $fpath)
 autoload -Uz compinit
