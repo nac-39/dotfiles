@@ -26,7 +26,7 @@ config.font = wezterm.font_with_fallback {
 -- "UDEV Gothic NF", { weight = "Bold", stretch = "Normal", style = "Normal" }) -- /Users/nanaco.s/Library/Fonts/UDEVGothicNF-Regular.ttf, CoreText
 config.window_background_opacity = 0.8
 -- ぼかす
-config.macos_window_background_blur = 20
+config.macos_window_background_blur = 80
 
 -- タイトルバーを消す
 config.window_decorations = "RESIZE"
